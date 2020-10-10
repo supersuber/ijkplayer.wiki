@@ -130,3 +130,8 @@ IJKMediaDemo->IJKMediaPlayer.xcodeproj->Classes->IJKFFMoviePlayerController->ffm
 `//如果是rtsp协议，可以优先用tcp(默认是用udp)`
 
 `[options setFormatOptionValue:@"tcp" forKey:@"rtsp_transport"];`
+
+### 截图实现
+iOS算是比较简单的有实例方法可以调用获取到一个UIImage,但是方法藏的比较深
+
+`UIImage *saveImage = [self.player thumbnailImageAtCurrentTime];`
