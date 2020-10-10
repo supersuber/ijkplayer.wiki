@@ -1,4 +1,4 @@
-### 1、在GitHub上clone ijkplayer源码，切换分支到0.8.8
+### 在GitHub上clone ijkplayer源码，切换分支到0.8.8
 
 `$git clone https://github.com/Bilibili/ijkplayer.git ijkplayer-ios`
 
@@ -10,7 +10,7 @@
 
 `$git checkout -B latest k0.8.8`
 
-### 2、添加RTSP和HTTPS支持（以module-lite.sh为例）
+### 添加RTSP和HTTPS支持（以module-lite.sh为例）
 
 `开启支持RTSP和HTTPS`
 
@@ -34,7 +34,7 @@
 
 `export COMMON_FF_CFG_FLAGS="$COMMON_FF_CFG_FLAGS --enable-openssl"`
 
-### 3、编译文件设置
+### 编译文件设置
 注：可根据具体情况加载模块：
 偏好更多的解码器/视频格式支持, 则链接module-default.sh
 偏好打包出来的库体积更小 (默认格式支持), 则链接module-lite.sh
