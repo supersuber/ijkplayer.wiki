@@ -3,9 +3,11 @@
 `$git clone https://github.com/Bilibili/ijkplayer.git ijkplayer-ios`
 
 `//进入ijkplayer-ios`
+
 `$cd ijkplayer-ios`
 
 `//切换分支`
+
 `$git checkout -B latest k0.8.8`
 
 2、添加RTSP和HTTPS支持（以module-lite.sh为例）
