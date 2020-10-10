@@ -125,3 +125,8 @@ IJKMediaDemo->IJKMediaPlayer.xcodeproj->Classes->IJKFFMoviePlayerController->ffm
 `./compile-ffmpeg.sh all`
 
 原因是因为在播放的时候ffmpeg会暂停播放，但是不会在重新播放了，修改完这个之后重新打开ijkplayerDemo就可以持续不中断的播放rtsp流了。
+
+### ”551 Option not supported”问题
+`//如果是rtsp协议，可以优先用tcp(默认是用udp)`
+
+`[options setFormatOptionValue:@"tcp" forKey:@"rtsp_transport"];`
