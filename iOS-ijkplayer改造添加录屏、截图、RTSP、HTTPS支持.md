@@ -59,3 +59,18 @@
 
 FF_ALL_ARCHS_IOS8_SDK="arm64 i386 x86_64"
 
+### 编译ijkplayer
+$ ./init-ios.sh
+
+$ ./init-ios-openssl.sh （不需要https请忽略openssl）
+
+//编译ffmpg 
+//可能执行compile-ffmpeg.sh arm64会出错，如果是架构请检查编译器是否支持等。
+
+$ cd ios 
+
+$ ./compile-ffmpeg.sh clean
+
+$ ./compile-openssl.sh all （不需要https请忽略openssl）
+
+$ ./compile-ffmpeg.sh all
