@@ -74,3 +74,54 @@ $ ./compile-ffmpeg.sh clean
 $ ./compile-openssl.sh all （不需要https请忽略openssl）
 
 $ ./compile-ffmpeg.sh all
+
+### 打开 IJKMediaDemo 项目
+`open IJKMediaDemo/IJKMediaDemo.xcodeproj`
+
+也可以手动用 Xcode 打开 ios 目录下的 IJKMediaDemo 项目.
+
+command + B Build一下发现报出以下错误：
+
+Undefined symbols for architecture arm64:
+  "_ERR_error_string", referenced from:
+      _OUTLINED_FUNCTION_2 in IJKMediaFramework(tls_openssl.o)
+  "_SSL_shutdown", referenced from:
+      _tls_close in IJKMediaFramework(tls_openssl.o)
+  "_SSL_write", referenced from:
+      _tls_write in IJKMediaFramework(tls_openssl.o)
+
+![](https://upload-images.jianshu.io/upload_images/2025463-ebdf07319976676c.png?imageMogr2/auto-orient/strip|imageView2/2/format/webp)
+
+出错原因是因为既然添加了https的支持，需要把依赖的openssl库给关联进来。解决办法：
+IJKMediaDemo->IJKMediaPlayer.xcodeproj->Classes->IJKFFMoviePlayerController->ffmpeg->lib
+按照上面的可以看到该文件夹，然后鼠标右击delete -> Remove References.
+接下来，重新把ffmpeg编译的库静态.a文件和include中的头文件拖进来，找到ijkplayer-ios存放的目录
+
+然后进入到ijkplayer-ios下的ios/build/universal，可以看到include和lib两个文件夹，然后把他们拖到IJKMediaDemo刚才的位置中：
+IJKMediaDemo->IJKMediaPlayer.xcodeproj->Classes->IJKFFMoviePlayerController->ffmpeg
+
+![](https://upload-images.jianshu.io/upload_images/2025463-0c57d2f5ee17e0bb.png?imageMogr2/auto-orient/strip|imageView2/2/w/1200/format/webp)
+![](https://upload-images.jianshu.io/upload_images/2025463-a1202f529640b4b5.png?imageMogr2/auto-orient/strip|imageView2/2/w/1200/format/webp)
+![](https://upload-images.jianshu.io/upload_images/2025463-77627ff695b4e659.png?imageMogr2/auto-orient/strip|imageView2/2/w/1200/format/webp)
+
+### ijkplayer-iOS播放rtsp流卡死
+使用ijkplayer播放rtsp流，播放一小段时间就会卡死，暂停了，但是程序并不崩溃。
+解决办法：
+
+`ijkplayer-ios/ijkmedia/ijkplayer/ff_ffplay.c`
+
+方法packet_queue_get_or_buffering，注释掉以下两行：
+
+`if (q->is_buffer_indicator && !*finished)`
+
+   `ffp_toggle_buffering(ffp, 1);`
+
+![](https://www.pianshen.com/images/77/2a5a3d9ed12d49cf00bd62bb7d8e58d5.JPEG)
+进入到到ios/文件夹之后重新编译库
+执行
+
+`./compile-ffmpeg.sh clean`
+
+`./compile-ffmpeg.sh all`
+
+原因是因为在播放的时候ffmpeg会暂停播放，但是不会在重新播放了，修改完这个之后重新打开ijkplayerDemo就可以持续不中断的播放rtsp流了。
