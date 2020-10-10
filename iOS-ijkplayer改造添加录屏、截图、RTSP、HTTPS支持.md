@@ -51,3 +51,11 @@
 `//替换模块`
 
 `$ ln -s module-lite.sh module.sh`
+
+### 在 compile-ffmpeg.sh 中删除 armv7
+最新的 Xcode 已经弱化了对 32 位的支持, 解决方法:
+
+在 compile-ffmpeg.sh 中删除 armv7 , 修改如:
+
+FF_ALL_ARCHS_IOS8_SDK="arm64 i386 x86_64"
+
